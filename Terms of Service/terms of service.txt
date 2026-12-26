@@ -1,6 +1,6 @@
 TERMS OF SERVICE FOR SIGHT POS
 
-Last Updated: September 29, 2026
+Last Updated: December 26, 2026
 
 Welcome to Sight POS. Please read these Terms of Service ("Terms," "Agreement") carefully before using the Sight POS mobile application on iOS or Android, or the associated web portal ("Service"), operated by an independent developer based in Thailand ("we," "us," or "our").
 
@@ -11,7 +11,7 @@ By creating an account, downloading, or using Sight POS, you agree to be bound b
 
 Age Requirement: Sight POS is a business tool intended for business use. You must be 18 years of age or older to create an account or use Sight POS.
 
-Owner Accounts: Owner accounts are created by signing in with Google or Apple. Owner accounts are asked to grant Google Drive access (drive.file scope) so that Sight POS can create and update spreadsheets for their shops.
+Owner Accounts: Owner accounts are created by signing in with Google or Apple. Some older owner accounts have also granted Google Drive access (drive.file scope) for their shop spreadsheets; new accounts are not asked for it.
 
 Shop Accounts: Owners can create shop accounts and approve the devices that sign in to them. Owners are responsible for the shop accounts and devices they approve.
 
@@ -42,9 +42,9 @@ Lawful Use: You are solely responsible for ensuring that your store, listed item
 
 Data Ownership: You retain full ownership of all store data, inventory lists, transaction history, and sales records created within your account.
 
-Google Sheets: Sight POS creates and updates spreadsheets for your shops in your Google Drive using the non-sensitive drive.file permission, which only gives access to files created by or opened with the App. You are responsible for ensuring your Google account has enough storage and remains connected. If you revoke Google Drive access, features that rely on your spreadsheets may stop working until access is granted again.
+Google Sheets (Older Accounts Only): For shops that have not yet been moved to our database, Sight POS reads and updates spreadsheets in your Google Drive using the non-sensitive drive.file permission, which only gives access to files created by or opened with the App. You are responsible for ensuring your Google account has enough storage and remains connected. If you revoke Google Drive access before your shops are moved, features that rely on your spreadsheets may stop working until access is granted again.
 
-Social Connect (Optional): If you connect a Telegram or LINE group, shop notifications will be sent to that group. You are responsible for who has access to the groups you connect.
+Social Connect (Optional): If you connect a Telegram or LINE group, sale receipt images and expense images will be sent to that group. You are responsible for who has access to the groups you connect.
 
 
 5. SERVICE AVAILABILITY & WARRANTY DISCLAIMER ("AS IS")
@@ -53,7 +53,7 @@ Social Connect (Optional): If you connect a Telegram or LINE group, shop notific
 
 No Warranty: To the maximum extent permitted by law, we disclaim all warranties, including but not limited to merchantability, fitness for a particular purpose, non-infringement, or uninterrupted server availability.
 
-No Guarantee of Uptime: We do not guarantee that the Service, database operations (Supabase/AWS), or hardware connections (Bluetooth or network printers, scanners) will be uninterrupted, error-free, or compatible with all third-party devices.
+No Guarantee of Uptime: We do not guarantee that the Service, database operations (Supabase/Amazon DynamoDB), or hardware connections (Bluetooth or network printers, scanners) will be uninterrupted, error-free, or compatible with all third-party devices.
 
 
 6. LIMITATION OF LIABILITY

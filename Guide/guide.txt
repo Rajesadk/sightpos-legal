@@ -1,7 +1,6 @@
 Sight POS Guide
 ===============
 
-URL idea: sightpos.com/guide
 Start here: Getting started
 
 
@@ -20,20 +19,24 @@ Anyone opening Sight POS for the first time.
 
 
 1.1 Install the app
-- Android: install Sight POS from Google Play
-- iPhone: install Sight POS from the App Store (when available)
-- Prefer the store build. If you installed an APK by hand before, uninstall it first, then install from the store. Otherwise updates can fail.
+- Android: install Sight POS from Google Play. If you don't have a Google Play account, or prefer not to use it, download the APK from the Download page on the Sight POS website and install that instead
+- iPhone: install Sight POS from the App Store
+- If you switch from the APK to Google Play and the install or update fails, uninstall Sight POS first, then install again
 
 
 1.2 Sign in
-1. Open Sight POS.
-2. Tap Sign in with Google (or the sign-in option shown on your screen).
-3. Choose the Google account your owner gave you for this business.
-4. Allow the permissions the app asks for (needed for your sheets / Drive data).
+Owners
+1. Open Sight POS and choose the **Owner** tab.
+2. Tap **Sign in with Google** or **Sign in with Apple**.
+
+Shop, warehouse and management accounts
+1. Open Sight POS and choose the **Shop staff** tab.
+2. Enter the **Email address** and **Network ID**, or scan the login QR the owner shows you.
+3. Tap **Sign in**.
 
 Notes
-- Use the account that belongs to your shop or warehouse — not a random personal Gmail unless that is the account your owner set up.
-- Owner accounts and shop accounts are different. If sign-in works but you see the wrong screens, you are probably on the wrong Google account.
+- Use the account that belongs to your shop or warehouse.
+- Owner accounts and shop accounts are different. If sign-in works but you see the wrong screens, you are probably on the wrong account.
 
 
 1.3 Approve this device (first time on a new phone)
@@ -58,8 +61,8 @@ If the dashboard looks empty or a feature is missing, you may not have that feat
 
 
 1.5 Quick first checklist
-[ ] App installed from the store
-[ ] Signed in with the correct Google account
+[ ] App installed (Google Play, App Store, or the website APK)
+[ ] Signed in with the correct account
 [ ] Device approved (if this phone is new)
 [ ] You can open the dashboard
 [ ] You know whether you are Shop, Warehouse, or Owner
@@ -67,23 +70,23 @@ If the dashboard looks empty or a feature is missing, you may not have that feat
 
 1.6 Common problems (getting started)
 Problem: Play Store says "Can't install" when updating
-- You likely installed an old sideload APK. Uninstall Sight POS, then install again from Play.
+- You likely installed the APK first. Uninstall Sight POS, then install again from Play.
 
 Problem: Stuck on pending
 - Owner must approve the device. Wait for active status.
 
 Problem: App locks / asks to sign in again when another phone uses the same email
-- One Google owner/shop login should not be used on two phones at the same time. Use separate accounts per device role when needed.
+- One owner or shop login should not be used on two phones at the same time. Use separate accounts per device role when needed.
 
 Problem: Signed in but nothing works / no warehouse orders
-- Shop may not be linked to a warehouse, or Drive access needs to be restored. Contact the owner.
+- Shop may not be linked to a warehouse, or the data migration is not finished (see 5.18). Contact the owner.
 
 
 --------------------------------------------------
 2. Roles
 --------------------------------------------------
 
-Sight POS has three main roles. Each Google login is one role.
+Sight POS has three main roles. Each account is one role.
 
 
 2.1 Owner
@@ -96,7 +99,7 @@ Sight POS has three main roles. Each Google login is one role.
 2.2 Shop
 - Daily selling: sales, stock, expenses, exchange
 - Can order stock from a linked warehouse
-- Works on the shop Track sheet for that location
+- Works on the Track stock records for that location
 - Needs device approval and enough credits (owner tops up)
 
 
@@ -104,7 +107,7 @@ Sight POS has three main roles. Each Google login is one role.
 - Receives shop orders
 - Transfers / sends stock to shops
 - Adds warehouse stock and views warehouse history
-- Uses warehouse sheets (not the shop counter sale screen)
+- Uses warehouse records (not the shop counter sale screen)
 
 
 Quick rule
@@ -117,11 +120,11 @@ Quick rule
 --------------------------------------------------
 
 For people signed in as a **Shop**.
-Everything below happens on that shop’s Google Sheets in the Inventory spreadsheet (unless noted).
+Everything below happens on that shop’s own records (unless noted).
 
 
 3.0 How shop data is stored (read once)
-Your shop keeps stock on a sheet named like **Track {ShopName}**.
+Your shop keeps its stock in **Track {ShopName}**. Data is stored in the Sight POS database. Older accounts that still use Google Sheets move over with the migration in 5.18.
 Important columns (names can vary slightly by setup):
 - Identity columns before Quantity (Name, Size, Color, …) — this is “which product”
 - **Quantity** — starting / base qty for the period
@@ -129,15 +132,15 @@ Important columns (names can vary slightly by setup):
   **Warehouse In**, **Warehouse Out**
 - **Total** — what you effectively have left (Quantity ± movements)
 
-Other sheets the shop uses:
+Other records the shop uses:
 - **{ShopName} Sale** — each completed sale row (history + money side)
 - **Added Stock {ShopName}** — history of stock you added in the app
-- Expense sheet — money spent (not product stock)
-- When you **Order** from warehouse, rows go to the **Warehouse** spreadsheet
-  (Order tab), not onto Track yet
+- Expense records — money spent (not product stock)
+- When you **Order** from warehouse, lines go to the **Warehouse** order list,
+  not onto Track yet
 
 Rule of thumb
-- Sale / Add Stock / Exchange change **this shop’s Track** (and their history sheets)
+- Sale / Add Stock / Exchange change **this shop’s Track** (and their history records)
 - Order only **requests** stock from warehouse; shop Total does not rise until
   warehouse transfers (then **Warehouse In** goes up on Track)
 
@@ -145,9 +148,9 @@ Rule of thumb
 3.1 Before you start
 Need all of these or the app will block or look empty:
 1. Internet
-2. Correct shop Google account
+2. Correct shop account
 3. Device status **active** (owner approved; not paused for no credits)
-4. Owner Google Drive still connected (server writes your sheets with owner tokens)
+4. No data migration waiting (see 5.18)
 
 If balance is 0, devices can be paused — selling/stock actions fail until owner tops up.
 
@@ -181,8 +184,7 @@ There is **no View Sale button** on the shop dashboard. Only:
 - Tap **Sale** (normal), then **swipe sideways** to the View Sale page
 Then confirm your new sale row is listed (Id, items, qty, payment, time, …).
 Shop accounts do **not** have **View Shop Stock** — you cannot open Track /
-Total in the app. Sold/Total change on the Google Sheet; the owner can see
-stock. Your proof in-app is the View Sale row.
+Total in the app. The owner can see Sold / Total in View Shop Stock. Your proof in-app is the View Sale row.
 
 View Sale actions (⋮ on each row — shop account)
 On each sale row open the **Action** menu. Shop users get:
@@ -212,12 +214,12 @@ On each sale row open the **Action** menu. Shop users get:
 1. Tap ⋮ → **Re-print**
 2. Rebuilds the receipt from that history row and prints it
 3. Needs a **connected receipt printer** (else “No printer connected”)
-4. Does **not** change the Sale sheet, Track, Sold, or Total — print only
+4. Does **not** change the sale record, Track, Sold, or Total — print only
 
 Notes
 - Owner/Management viewing sales do not get Edit / Re-print on that menu (shop does)
 - Pending edit/delete show under **Notifications** for the owner; Approve applies the
-  sheet change, Decline leaves the original sale
+  change, Decline leaves the original sale
 
 
 3.3 Add Stock — when goods arrive at the shop (not via warehouse transfer)
@@ -247,15 +249,15 @@ There is **no View Stock button** on the shop dashboard. Only:
 - Tap **Add Stock**, then **swipe sideways** to the View Stock page
 Then confirm your new add-stock rows are listed.
 Same as Sale: no View Shop Stock on the shop account — Track **Added Stock** /
-Total update on the sheet; in-app proof is View Stock history.
+Total update in the records; in-app proof is View Stock history.
 
 
 3.4 Order — ask warehouse to send stock
 When to use: shop needs products that live in the warehouse catalog.
 
 What it does:
-1. Reads product choices from the **warehouse** category sheets (not from shop Track)
-2. Writes pending lines onto the **Warehouse** spreadsheet Order sheet for your shop
+1. Reads product choices from the **warehouse** categories (not from shop Track)
+2. Adds pending lines to the **Warehouse** order list for your shop
 3. Warehouse staff see them under **Orders**
 
 What it does NOT do (until warehouse finishes transfer):
@@ -275,7 +277,7 @@ There is **no Order History button** on the shop dashboard. Only:
 Then confirm your order lines (pending / transferred) are listed.
 Shop stock Total does **not** rise until warehouse transfers — History can
 show the order while Track is still unchanged; that is normal.
-After transfer, **Warehouse In** / Total update on the sheet (owner / sheets);
+After transfer, **Warehouse In** / Total update (the owner can see this);
 shop still has no View Shop Stock screen.
 
 Why you don’t see the **Order** tile
@@ -313,7 +315,7 @@ There is **no View Exchange button** on the shop dashboard. Only:
 - **Long-press** the **Exchange** tile → opens View Exchange directly, or
 - Tap **Exchange**, then **swipe sideways** to the View Exchange page
 Then confirm the exchange record is listed.
-Exchange In/Out / Total change on each shop’s Track sheet — shop has no
+Exchange In/Out / Total change on each shop’s Track records — shop has no
 View Shop Stock; in-app proof is View Exchange history.
 
 Why you don’t see the **Exchange** tile
@@ -400,18 +402,16 @@ Do
 - After a submit: check that screen’s View/History page for the new row
 
 Don’t
-- Hand-edit merged Name/Size/Color cells in Sheets unless you know the format
-  (breaks suggestions and matching)
 - Expect Order to raise shop stock instantly
-- Share one shop Google login on two phones (session / lock issues)
+- Share one shop login on two phones (session / lock issues)
 
 
 3.11 Shop problems (cause → effect)
 Can't sell / 403 or paused
-→ No credits or device paused. Owner tops up / reactivates. No sheet writes until then.
+→ No credits or device paused. Owner tops up / reactivates. Nothing is saved until then.
 
-Sale submitted but stock looks wrong (owner / Sheets)
-→ Product identity may not have matched a Track row, or Drive token failed.
+Sale submitted but stock looks wrong
+→ Product identity may not have matched a Track row.
   Shop: confirm the row exists in View Sale. Owner: check Track Sold/Total.
 
 Ordered but shop still empty
@@ -426,9 +426,43 @@ Exchange tile missing
   config). Owner adds a same-type shop / partnership or sets Exchange fields,
   then shop pulls to refresh.
 
-Suggestions missing a product that exists in Google Sheets
-→ Wrong sheet (Order uses warehouse sheets; Sale uses shop Track), or app needs
-  reopen/refresh after sheet edits.
+Suggestions missing a product you expect
+→ Order uses warehouse stock and Sale uses shop Track; check the right one, then
+  reopen or refresh the app.
+
+
+3.12 Mobile shops (phones and accessories)
+These apply to shops created with the **Mobile** shop type.
+
+**Add Stock**
+- Choose a category (Phones, Used Phones, Accessories). Category is required
+- For phones, scan or type at least one **IMEI** per item. The same IMEI cannot be added twice
+
+**Sale**
+- Scan the IMEI to sell that exact phone
+- **Finance?** — record Deposit Amount, Monthly Amount, Number of Month,
+  Installment Date, Customer Name and Phone Number
+- **Online Delivery?** — record the Deposit and delivery Address
+- **Trade in?** — record the phone taken in; the amount due is the items total
+  minus the trade-in buy price
+
+**Installments and deliveries**
+- The **Due Installments** window on the Sale screen has three tabs: **Due**,
+  **Over Due** and **Delivery**
+- Record an installment payment from the due lists
+- Collect the remaining amount of a delivery from the Delivery tab; it is then
+  marked as paid
+
+**View Sale filters**
+- Category: All, Service, Phones, Accessories, Used Phones
+- Type: All, Normal, Finance, Trade-in, Delivery (and Exchanged when there are
+  exchanged records)
+
+**Exchange**
+- Scan the phone’s IMEI, pick the destination shop, then submit
+
+**Stock Checker**
+- Choose the category and count; phones are counted by scanning IMEI
 
 
 --------------------------------------------------
@@ -440,13 +474,13 @@ You supply shops. You do **not** run the shop Sale / Expense counter.
 
 
 4.0 How warehouse data is stored (read once)
-Warehouse work uses the **Warehouse** spreadsheet (and, after a transfer, the
-shop’s **Track** on the Inventory spreadsheet).
+Warehouse work uses the **Warehouse** records (and, after a transfer, the
+shop’s **Track**).
 
-Typical warehouse sheets:
-- **Category sheets** (e.g. product catalogs by category) — what the warehouse
+Typical warehouse records:
+- **Categories** (e.g. product catalogs by category) — what the warehouse
   has; shop Order suggestions and “Available” status come from here
-- **Order** sheet(s) — pending lines shops requested (not fulfilled yet)
+- **Order** list — pending lines shops requested (not fulfilled yet)
 - **Added Stock {WarehouseName}** — history of stock you added into the warehouse
 - Order / transfer **history** — after you Transfer an order or run Transfer Stock
 
@@ -463,9 +497,9 @@ Rule of thumb
 4.1 Before you start
 Need all of these or actions fail / lists look empty:
 1. Internet
-2. Correct **warehouse** Google account (not a shop login)
+2. Correct **warehouse** account (not a shop login)
 3. Device status **active** (owner approved; not paused for no credits)
-4. Owner Google Drive still connected
+4. No data migration waiting (see 5.18)
 5. At least one shop linked to this warehouse (or you will see no shop orders /
    nowhere useful to transfer)
 
@@ -497,12 +531,12 @@ indicators only, not buttons.
 4.3 Add Warehouse Stock — goods arrive at the warehouse
 When to use:
 - Supplier delivered to the warehouse
-- You are booking new qty into a warehouse category sheet
+- You are booking new qty into a warehouse category
 - NOT for sending stock to a shop (that is Orders Transfer or Transfer Stock)
 
 What it does:
-1. Submits the add; the app finishes writing the sheets in the background
-2. Updates the warehouse **category** sheet qty for those products
+1. Submits the add; saving may finish in the background
+2. Updates the warehouse **category** qty for those products
 3. Appends history on **Added Stock {WarehouseName}**
 
 What it does NOT do:
@@ -531,16 +565,16 @@ When to use: a linked shop placed an **Order**; lines wait here until you
 Transfer or Delete them.
 
 What it does when the shop ordered:
-- Shop wrote pending rows onto the warehouse **Order** sheet
+- Shop added pending lines to the warehouse **Order** list
 - Each line gets a **Status** stamped at order time (see below)
 - Shop Track does **not** change yet
 
 Status on Warehouse Orders (what Available / Not Available mean)
 When the shop submits an Order, the server looks up that product on the
-warehouse **category sheet** and writes one Status onto the Order row:
+warehouse **category** and writes one Status onto the Order row:
 
 **Available** (green badge)
-- A matching product row was found on the warehouse category sheet
+- A matching product row was found in the warehouse category
   (same identity fields: Name, Size, Color, …), AND
 - That row’s stock column (**Total**, or Qty / Quantity / Stock if no Total)
   is **greater than 0**
@@ -548,14 +582,14 @@ warehouse **category sheet** and writes one Status onto the Order row:
 
 **Not Available** (not green)
 Written when any of these is true at order time:
-1. Warehouse **category sheet** missing or empty for that category
+1. Warehouse **category** missing or empty
 2. No row matches the ordered identity (wrong Name/Size/Color, etc.)
-3. Sheet has no Total / qty / stock column the server can read
+3. The category has no Total / qty / stock column the server can read
 4. Matching row exists but stock value is **0** (or not > 0)
 
 Important details
 - Status is a **snapshot at order time**. It does **not** auto-refresh if you
-  later Add Warehouse Stock or change the sheet. Old cards keep their old Status
+  later Add Warehouse Stock or change the category. Old cards keep their old Status
   until you Transfer or Delete them
 - Status does **not** mean “qty ordered ≤ qty in warehouse”. The check is only
   **stock > 0** on the matched row — not “enough for this order’s quantity”
@@ -565,7 +599,7 @@ Important details
   sitting as Available / Not Available there). Completed work is under **History**
 
 Status filter dropdown (top of Warehouse Orders)
-These are **filters for the list**, not extra statuses written on the sheet:
+These are **filters for the list**, not extra saved statuses:
 
 | Filter | What you see |
 |---|---|
@@ -579,13 +613,13 @@ Badge colors on a card (display only)
 - Anything else (including **Not Available**) → orange-style warning color
 
 What **Transfer** on an order card does:
-1. Submits the transfer; sheet updates finish in the background
+1. Submits the transfer; updates finish in the background
 2. Removes that pending order from the live list when accepted
 3. Reduces warehouse stock; raises shop Track **Warehouse In** (Total up);
    writes order/transfer history
 
 What **Delete** on an order does:
-- Removes the pending order line(s) from the Order sheet
+- Removes the pending order line(s) from the Order list
 - Does **not** move stock to the shop
 
 How to do it:
@@ -672,9 +706,8 @@ Do
 Don’t
 - Expect shop Total to rise before Transfer finishes
 - Look for View Warehouse Stock / View Shop Stock on the warehouse phone
-- Hand-edit merged identity cells in Sheets unless you know the format
 - Assume Transfer History Delete works (it does not yet)
-- Share one warehouse Google login on two phones
+- Share one warehouse login on two phones
 
 
 4.8 Warehouse problems (cause → effect)
@@ -683,13 +716,13 @@ No Warehouse Orders / empty forever
   ordered. Owner checks warehouse ↔ shop link; shop pulls dashboard refresh.
 
 Orders show Not Available
-→ At order time: no matching warehouse row, stock was 0, or category sheet /
+→ At order time: no matching warehouse row, stock was 0, or category /
   stock column missing. Status does not refresh by itself after you add stock.
-  Fix the sheet for future orders; for this card decide Transfer or Delete.
+  Fix the warehouse stock for future orders; for this card decide Transfer or Delete.
 
 Transfer succeeded in app but shop still empty
-→ Worker / Drive still processing, or Drive token failed. Check Transfer /
-  Order History; owner checks Drive + shop Track Warehouse In.
+→ Still processing. Check Transfer / Order History; owner checks shop Track
+  Warehouse In.
 
 Add Warehouse Stock submitted but View Stock empty
 → Wrong date on the calendar filter, or the write is still finishing. Widen
@@ -698,16 +731,16 @@ Add Warehouse Stock submitted but View Stock empty
 Can't open / 403 or paused
 → Credits / device paused. Owner tops up / reactivates.
 
-Suggestions missing a product that exists in Sheets
-→ Wrong category sheet, or app needs reopen after sheet edits. Warehouse
-  suggestions read warehouse category sheets (full sheet range).
+Suggestions missing a product you expect
+→ Wrong category, or reopen the app. Warehouse suggestions read warehouse
+  categories.
 
 
 --------------------------------------------------
 5. Owner setup
 --------------------------------------------------
 
-For the **Owner** Google account — the person who builds and runs the business
+For the **Owner** account — the person who builds and runs the business
 in Sight POS. Owner has far more screens than Shop or Warehouse. This section
 walks each page: what it is for, what you do there, and what it affects.
 
@@ -740,7 +773,7 @@ daily ops; you set them up, approve phones, top up credits, and review data.
 
 5.1 First-time owner checklist (recommended order)
 1. Sign in as owner → device approved if needed
-2. Confirm Google Drive / Sheets access is connected (server writes with your tokens)
+2. If the app asks you to migrate shop data, do that first (see 5.18)
 3. **Create Shop** for each location (and a **Warehouse** if you use orders)
 4. Link shop(s) to warehouse during create (or later when you create/connect)
 5. Open **Accounts** → **Show QR** on a shop → staff scan / enter network login
@@ -781,6 +814,8 @@ Under View there are two chips:
 
 **View Shop Stock**
 - Live browser of that shop’s **Track** (identity + Total-style columns)
+- Choose which columns to show; warehouse stock columns can be shown alongside
+- Stock is grouped as a tree (for Mobile accessories: Brand, then Model)
 - This is the screen **shops do not have** — use it when a shop says “stock
   looks wrong” but View Sale shows the sale
 
@@ -802,6 +837,7 @@ Under View there are two chips:
 
 **View Warehouse Stock**
 - Browse warehouse category stock (Totals / qty by category)
+- Choose which columns to show
 - Warehouse phones do **not** get this tile — owner does
 
 
@@ -830,6 +866,12 @@ When to use:
 - New employee phone for a shop
 - New warehouse tablet
 - Re-linking a device after wipe / reinstall
+
+4. **Permissions** — turn a shop’s **Allow to edit**, **Allow to delete** and
+   **Allow to view profit** on or off
+5. **Delete** — permanently deletes that account and all of its data, and signs
+   out its devices. If devices were logged in, the rest of this month is credited
+   back to your balance. This cannot be undone
 
 This tab does **not** create accounts (use FAB → Create Shop) and does **not**
 approve pending devices (use Notifications).
@@ -867,7 +909,8 @@ Typical blocks (tap totals for per-shop detail popups):
 - **Salary costs** — from employees you assigned
 - **Damage / lost costs** — from Extra “- Lost” style entries
 - **Shop items / item costs** — cost implied by stock additions
-- **Shop profit** — profit side for the selection
+- **Shop profit** — profit side for the selection (Mobile shops also have
+  Realized and Unrealized tabs)
 - **Rent** — per-shop rent you set for the month (stored for expense pie math)
 
 **Monthly shop refresh** (Refresh control on Analytics):
@@ -886,8 +929,8 @@ Use Analytics to answer “how is this shop doing?” not to ring up a sale.
 5.6 FAB: Create Shop (main setup tool)
 --------------------------------------------------
 
-Purpose: create a new **Shop** or **Warehouse** account and build its Google
-Sheets / form config.
+Purpose: create a new **Shop** or **Warehouse** account and build its stock
+and form setup.
 
 Open: center **+** → **Create Shop**.
 
@@ -901,8 +944,8 @@ On Step 1 there are **only two inputs**. There is **no email field**.
 **Name**
 - The display name of this location / account (e.g. `Zone 1`, `Main Warehouse`,
   `Siam Slipper`)
-- Shows on Accounts cards, shop selectors, Track sheet titles like
-  `Track Zone 1`, sale sheet `Zone 1 Sale`, etc.
+- Shows on Accounts cards, shop selectors, record names like
+  `Track Zone 1`, `Zone 1 Sale`, etc.
 - Must not be empty (Next / Submit stays disabled until Name + Account Type
   are set)
 
@@ -914,6 +957,7 @@ Opens a sheet with two top choices:
      `Phone`) — **not** the branch name
    - **Name** = this branch/location; **Shop Type** = which product/form family
      it belongs to
+   - **Mobile** is always offered (for phone shops, see 3.12)
    - Existing types you already created appear in the list
    - **Add New Shop Type** — type a custom type name (creates a new form family;
      you will configure fields in steps 2–3)
@@ -988,7 +1032,7 @@ you, the owner, not the new shop’s email field.
   - **Allow view profit** — whether that shop can see profit-related UI
 - Scroll to the bottom before Submit (app requires it)
 
-On success the server creates sheets (Track, Sale, Added Stock, Expense, …)
+On success the server sets up the records (Track, Sale, Added Stock, Expense, …)
 and the account appears under **Accounts** with the **auto-generated email**.
 
 
@@ -1054,7 +1098,7 @@ What you can do:
 Sales dated **before** the join time are ignored for that employee’s commission.
 
 **Employee Name**
-- The person’s name as stored on the Employee sheet
+- The person’s name as stored in the employee list
 - For **Individual** commission types, this exact name is what cashiers pick on
   the Sale form — keep names clear and unique per shop
 
@@ -1092,7 +1136,7 @@ There are four types:
 - Commission % of **Price**, but **only** on sales tagged with this employee’s
   name
 - When you add someone with this type, the server:
-  - Adds/ensures an **Employee** column on that shop’s Sale sheet
+  - Adds/ensures an **Employee** column in that shop’s sales
   - Adds their name to the shop Sale form **Employee dropdown**
   - Notifies active shop devices (“Individual Sale” — name added)
 - Cashier must select the employee on each sale (sale-level Employee field)
@@ -1178,28 +1222,23 @@ The screen shows connectivity status:
 
 5.10.1 What gets sent to the group (after connect)
 When you connect from the app, both notify options are turned **on** for that
-link. For each shop assigned to that chat:
+link. The bot sends **images**, each with a short caption. An entry with no image
+sends nothing. For each shop assigned to that chat:
 
-**1. Expenses**
-- When that shop (or owner Extra → Expense for that shop) records an **Expense**
-- The bot posts an expense notice into the linked Telegram / LINE chat
-- So owners/managers watching the group see spending without opening the app
+**1. Expense images**
+- When an **Expense** with an image is recorded for that shop
+- The caption shows the time, expense details and amount
 
-**2. Online / card payment slips (Sale)**
-- When that shop completes a **Sale** paid with **Online** or **Card** (or a
-  Split that includes those), the Sale form asks for a **payment image / slip**
-- That slip is stored with the sale, and the bot can forward it to the linked
-  group as the “online payment” notification
-- **Cash** sales do not need a slip and do not drive this online-payment notify
-  path
+**2. Payment slips (Sale)**
+- When a sale has a payment image attached (for example an Online or Card slip)
+- The caption shows the time, shop, payment method and amount
 
-What this is for:
-- Central group feed of “money out” (expenses) and “proof of transfer/card”
-  without checking View Sale on every phone
-- One group can cover several shops (you pick shops at connect time)
+**3. Item images (Sale)**
+- When a sale item carries an image
+- The caption shows the time, item details and quantity
 
 What it is **not**:
-- Not a full reprint of every cash receipt into chat
+- Not a sales summary or a reprint of every receipt
 - Not a replacement for View Sale / Analytics
 - Not related to the Create Shop “If you sell 100, what is your profit?” field
   (that is pricing/profit setup, not Social Connect)
@@ -1215,7 +1254,7 @@ What it is **not**:
    notifications for those shop names will be sent there
 5. Social Connect list refreshes showing the group + assigned shop count
 
-After that: expenses and online/card slips from those shops go to **that**
+After that: the images described in 5.10.1 from those shops go to **that**
 Telegram group.
 
 
@@ -1231,8 +1270,8 @@ Telegram group.
    that LINE chat
 6. Social Connect shows the LINE chat/group + assigned shops
 
-After that: same kinds of notices (expense + online/card slips) for those shops
-go to that LINE chat/group.
+After that: the same kinds of images from those shops go to that LINE
+chat/group.
 
 
 5.10.4 Manage an existing connection
@@ -1246,8 +1285,8 @@ Tips
 - Use a dedicated group per brand/region if you do not want all shops mixed
 - Staff keep selling as usual; they only attach a slip when payment is Online/Card
 - If nothing appears in chat: confirm the shop is in the assigned list, reconnect
-  if the bot was removed from the group, and check that the sale used Online/Card
-  with an image (for slip alerts) or that an Expense was actually submitted
+  if the bot was removed from the group, and check that the sale or expense
+  actually had an image attached
 
 
 --------------------------------------------------
@@ -1269,7 +1308,7 @@ Main kinds:
 **Edit requests** (chips: sale / added stock / warehouse added stock /
 warehouse order history, …)
 - Shop or warehouse asked to change a row but **Allow edit** was off
-- **Approve** → apply sheet change (e.g. Sold / Added Stock / Warehouse In)
+- **Approve** → apply the change (e.g. Sold / Added Stock / Warehouse In)
 - **Decline** → leave original
 
 **Delete requests** (same chip idea)
@@ -1292,7 +1331,7 @@ warehouse order history, …)
 
 Tap the wallet / balance chip on the owner header.
 
-**Top Up** — buy credit packs (store billing). Keeps shop/warehouse devices active.
+**Top Up** — buy credit packs (store billing, coupon codes accepted). Keeps shop/warehouse devices active.
 **Transfer Balance** — send credits to another owner Account ID (QR / ID); cannot undo.
 Refresh on the chip reloads the displayed balance (cooldown).
 
@@ -1307,9 +1346,15 @@ Full rates, monthly charge, pause/restore, and packs → see **§6 Billing & cre
 - **Account ID** — copy for transfers, support, or website top-up (see §6.6)
 - **Language**
 - Sign out
+- **Delete Account** (see 5.17)
+
+Shop phones have their own gear: set the **Name** and **Address** printed on
+receipts, and the language.
+
+The app also works in landscape and on tablets.
 
 **Profile** (avatar / email):
-- Switch among saved Google sessions on this phone
+- Switch among saved accounts on this phone
 - Pending accounts may open the Pending waiting screen until approved
 
 
@@ -1340,11 +1385,10 @@ Do
 
 Don’t
 - Use owner login as the counter phone for daily selling
-- Share one owner Google login on two phones at once
+- Share one owner login on two phones at once
 - Approve devices you do not recognize
 - Expect shop Edit/Delete to apply instantly when Allow edit / Allow delete are off
   — you must Approve in Notifications
-- Hand-merge identity cells in Sheets without knowing the format
 
 
 --------------------------------------------------
@@ -1372,6 +1416,38 @@ Monthly refresh “ate” Sold numbers
 
 Show QR expired
 → 10-minute window ended. Tap Show QR again.
+
+
+--------------------------------------------------
+5.17 Delete your account
+--------------------------------------------------
+
+1. On the owner dashboard, tap the gear icon
+2. Tap **Delete Account** → **Continue**
+3. Slide the button to confirm
+
+What happens
+- Your shops, stock, sales, devices, employees and balance are permanently
+  deleted and cannot be recovered
+- Remaining credits are lost, and past App Store / Google Play purchases are not
+  refunded or cancelled
+- Spreadsheets already in your own Google Drive (older accounts) stay there
+
+You can also email kanokwankimire0@gmail.com from your account’s email address
+with the subject "Delete my Sight POS account". Shop staff: ask the owner.
+
+
+--------------------------------------------------
+5.18 Migrate shop data (older accounts)
+--------------------------------------------------
+
+Older accounts that still keep data in Google Sheets are asked to move it into
+the Sight POS database.
+
+- Owner: when **Migrate shop data** appears, tap **Migrate** and wait for
+  **Migrate complete**
+- Shop phones show **Waiting for owner migrate** and stay paused until it is done
+- If it says the migrate could not start, try again
 
 
 --------------------------------------------------
@@ -1485,6 +1561,9 @@ Open: owner header wallet → **Top Up** (or billing alert → Top up).
 Display currency follows language / region (e.g. THB, MMK, NPR). Larger packs
 show a save % / save amount vs the standard per-credit price.
 
+**Coupon code**
+- Enter it on the Top Up screen before buying; a valid code can add bonus credits
+
 **After a successful buy**
 - Credits are added to the owner balance
 - Refresh the wallet chip if the number looks stale
@@ -1505,7 +1584,7 @@ On the site, open **Top Up**. You get two fields:
 2. **Credit amount** — how many credits to buy
 
 Website pricing is usually **much lower** than in-app store packs (no store
-fee on that path). Pay there; credits land on that Account ID’s balance.
+fee on that path). Payment is handled by Stripe or MyanMyanPay. Pay there; credits land on that Account ID’s balance.
 
 **Where to get Account ID**
 1. Sign in as **Owner** on the phone
@@ -1617,24 +1696,24 @@ Short answers. Details live in the numbered sections above.
 7.1 Getting started & login
 
 **Q: Play says I can’t update / install Sight POS**
-A: You probably installed an old APK by hand. Uninstall Sight POS, then install
-from Google Play / App Store. (§1.1, §1.6)
+A: You probably installed the APK first. Uninstall Sight POS, then install
+from Google Play. (§1.1, §1.6)
 
 **Q: I’m stuck on pending / waiting after sign-in**
 A: The owner must Approve this phone (Notifications → Devices). Use the
-correct Google account, wait for active, then reopen the app. (§1.3)
+correct account, wait for active, then reopen the app. (§1.3)
 
 **Q: I signed in but I see the wrong screens**
-A: You are on the wrong Google account type (owner vs shop vs warehouse). Sign
+A: You are on the wrong account type (owner vs shop vs warehouse). Sign
 out and sign in with the account the owner set for that role. (§1.4, §2)
 
 **Q: The app kicks me out when another phone uses the same email**
-A: Don’t share one Google login on two phones at once. Give each device its
+A: Don’t share one login on two phones at once. Give each device its
 own shop/warehouse account when needed. (§1.6)
 
-**Q: Nothing works / sheets don’t update**
-A: Check internet, device **active** (not paused), and that the owner’s Google
-Drive is still connected. Owner tops up if billing paused the device. (§3.1)
+**Q: Nothing works / data doesn’t update**
+A: Check internet, device **active** (not paused), and that no data migration is
+waiting (§5.18). Owner tops up if billing paused the device. (§3.1)
 
 
 7.2 Roles & missing tiles
@@ -1664,7 +1743,7 @@ a stock browser. Owner can use View Shop Stock on the owner View tab. (§3.7)
 
 **Q: I sold something — why doesn’t stock look right?**
 A: Sale must match a Track product row (same identity fields). Check View Sale
-for the row; owner checks Track Sold / Total. Drive must be connected. (§3.2)
+for the row; owner checks Track Sold / Total. (§3.2)
 
 **Q: I ordered from warehouse — shop Total still empty**
 A: Normal until warehouse **Transfers** the order. Order alone does not raise
@@ -1685,7 +1764,7 @@ owner’s Notifications until Approve / Decline. Re-print never needs approval.
 
 **Q: Re-print says no printer**
 A: Connect a receipt printer first. Re-print only prints; it does not change
-sheets. (§3.2)
+any records. (§3.2)
 
 
 7.4 Warehouse
@@ -1700,8 +1779,8 @@ cards to Available. Fix catalog for future orders; Transfer or Delete this
 card. (§4)
 
 **Q: Transfer succeeded but the shop still has no stock**
-A: Wait for the background / Drive write. Check Transfer or Order History;
-owner checks Drive and shop Track **Warehouse In**. (§4.8)
+A: Wait for it to finish processing. Check Transfer or Order History; owner
+checks shop Track **Warehouse In**. (§4.8)
 
 **Q: Transfer Stock vs Warehouse Orders → Transfer?**
 A: Orders → Transfer = fulfill a shop request. Transfer Stock = you push stock
@@ -1730,8 +1809,8 @@ A: Settings → copy Account ID. Used for Transfer Balance, support, and
 website Top Up. Keep it private. (§5.13, §6.6)
 
 **Q: Telegram / LINE Social Connect — what gets sent?**
-A: Slip / online-payment style notices and expense notices when those options
-are on. Connect from owner Social tools. (§5)
+A: Images of payment slips, expenses and sale items, with short captions.
+Entries without an image send nothing. Connect from owner Social tools. (§5)
 
 
 7.6 Billing & credits
@@ -1770,27 +1849,24 @@ A: Transfers cannot be undone. Double-check Account ID / QR before confirm.
 (§6.7)
 
 
-7.7 Sheets, Drive & data
+7.7 Data
 
-**Q: Can staff edit Google Sheets by hand?**
-A: Avoid changing merged Name/Size/Color identity cells unless you know the
-format — breaks matching and suggestions. Prefer the app for day-to-day. (§3.10)
+**Q: Where is my data stored?**
+A: In the Sight POS database. Older accounts that still use Google Sheets move
+over with the migration. (§5.18)
 
-**Q: Sale / stock written in the app but Sheets look empty**
-A: Wrong spreadsheet/tab, Drive token expired, or still processing. Owner
-reconnects Drive; check the matching history screen in the app first.
+**Q: Do I need Google Drive?**
+A: New accounts don’t. (§5.18)
 
-**Q: Why uncapped / many rows in Sheets?**
-A: Sight POS keeps history in Sheets as you work. That is normal; don’t delete
-random history rows unless you know the impact.
+**Q: How do I delete my account?**
+A: Gear icon → Delete Account. It cannot be undone. (§5.17)
 
 
 7.8 Still stuck?
 1. Note your role (Owner / Shop / Warehouse)
 2. Note the exact screen and message
-3. Owner: check Devices status, wallet balance, Drive connection
-4. Shop/Warehouse: pull dashboard refresh, reopen app, confirm correct Google
-   account
+3. Owner: check Devices status, wallet balance, pending migration
+4. Shop/Warehouse: pull dashboard refresh, reopen app, confirm correct account
 5. Billing pauses → owner Top Up first
 
 Related sections: §1 Getting started · §3 Shop · §4 Warehouse · §5 Owner ·

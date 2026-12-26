@@ -1,10 +1,10 @@
 PRIVACY POLICY FOR SIGHT POS
 
-Last Updated: September 29, 2026
+Last Updated: December 26, 2026
 
-This Privacy Policy describes how Sight POS ("we," "us," or "our"), operated by an independent developer based in Thailand, collects, uses, stores, and protects your information when you use our mobile application ("Sight POS" or the "App") on iOS and Android.
+This Privacy Policy describes how Sight POS ("we," "us," or "our"), operated by an independent developer based in Thailand, collects, uses, stores, and protects your information when you use our mobile application ("Sight POS" or the "App") on iOS and Android, our website, and our web top-up page (together, the "Service").
 
-By downloading, installing, or using Sight POS, you agree to the collection and use of information in accordance with this Privacy Policy.
+By downloading, installing, or using the Service, you agree to the collection and use of information in accordance with this Privacy Policy.
 
 
 1. INFORMATION WE COLLECT
@@ -15,7 +15,7 @@ Owner Sign-In: When you sign in with Google Sign-In or Sign in with Apple, we re
 
 Shop Account Sign-In: Shop devices sign in using an email address and Network ID, or by scanning a login QR code created by the shop owner.
 
-Google Drive Access: Owner accounts are asked to grant Google Drive access limited to the drive.file scope (a non-sensitive scope). Sight POS uses this access to create and update the spreadsheets for your shops. This scope only allows Sight POS to access files it created or that you explicitly opened with the App; it cannot see any other files in your Google Drive.
+Google Drive Access (Older Accounts Only): Some owner accounts created before our move to our own database granted Google Drive access limited to the drive.file scope (a non-sensitive scope). For shops that have not yet been moved, Sight POS continues to use this access to read and update their spreadsheets, including to move the data to our database. This scope only allows Sight POS to access files it created or that you explicitly opened with the App; it cannot see any other files in your Google Drive. New accounts are not asked for Google Drive access.
 
 Security Tokens: OAuth authorization codes, refresh tokens, and access tokens are encrypted before being stored.
 
@@ -33,7 +33,13 @@ POS & Product Data: Inventory lists, product details and photos, sales logs, ord
 
 Payment Proof Photos: If you attach a photo to a sale as proof of payment (for example, a bank transfer slip), that photo is uploaded and stored with the sale record.
 
-Credit Purchase Data: Records of in-app credit purchases and credit transfers between owner accounts. We receive a purchase confirmation from Apple or Google; we never receive your card details.
+Credit Purchase Data: Records of credit purchases (in-app and web top-up) and credit transfers between owner accounts. We receive a purchase confirmation from the payment provider (Apple, Google, Stripe, or MyanMyanPay); we never receive your card details.
+
+Web Top-Up Data: When you top up on our web page, we use the owner account ID you enter to look up the account's name and email address, and we record the amount, credits, payment method, and any coupon code used.
+
+Customer Data You Record: If you enter them for a sale, we store details about your own customers, such as names, delivery addresses, and finance, installment, and trade-in records. You are responsible for having the right to record this information.
+
+Employee Data You Record: If you use employee management, we store details about your employees, such as names and salary records.
 
 D. Device Permissions
 
@@ -61,36 +67,42 @@ Audio: Used to play feedback sounds (for example, a confirmation sound after a s
 We process your data only for the following purposes:
 
 Providing, operating, and maintaining core POS features.
-Creating and updating spreadsheets for your shops in your Google Drive.
-Processing in-app credit purchases and credit transfers.
+Updating spreadsheets in your Google Drive for older shops that have not yet been moved to our database.
+Processing credit purchases (in-app and web top-up) and credit transfers.
 Managing and approving the devices that access your shops.
 Connecting to local hardware (receipt printers and barcode scanners).
 Sending notifications about app events and account status.
-Sending shop notifications to Telegram or LINE groups, only if you set up Social Connect.
+Sending sale receipt images and expense images to Telegram or LINE groups, only if you set up Social Connect.
 
 We do not sell, rent, trade, or monetize your personal or business data under any circumstances. We do not use your data for advertising or track you across other companies' apps or websites.
 
 
-3. PAYMENTS & IN-APP CREDITS
+3. PAYMENTS & APP CREDITS
 
 No Cardholder Data Stored: Sight POS does not collect, store, or process credit card or payment card numbers.
 
 In-App Purchases: On iOS, app credits are purchased through Apple In-App Purchase. On Android, app credits are purchased through Google Play Billing. Payments are handled entirely by Apple or Google under their own privacy policies. We only receive a confirmation of the purchase so that we can add credits to your account.
+
+Web Top-Up: Credits can also be purchased on our web top-up page through Stripe or MyanMyanPay, which handle the payment under their own privacy policies. Stripe receives your email address, your account identifier, and the details of the purchase. MyanMyanPay receives the order details, such as the order reference and amount.
 
 
 4. THIRD-PARTY SERVICE PROVIDERS
 
 To run our backend and deliver App features, we share the necessary data with the following providers:
 
-Supabase (Primary Database Host): Stored on secure cloud servers hosted in Japan. Stores encrypted account data, POS records, and configuration settings.
+Supabase (Account Database): Hosted in Singapore. Stores account data and configuration settings.
+
+Amazon DynamoDB (POS Database): Hosted by Amazon Web Services in Bangkok, Thailand. Stores POS records, such as inventory, sales, and the customer and employee details you record.
 AWS (Amazon Web Services) (Backend Server Hosting): Runs application logic and API endpoints.
-Cloudflare R2 (Object Storage): Stores user-uploaded media files, such as product photos, store logos, and payment proof photos.
+Cloudflare R2 (Object Storage): Stores uploaded files, such as product photos, store logos, payment proof photos, expense images, and reports.
 Firebase Cloud Messaging (Google) (Push Notifications): Delivers notifications to your device. On iOS, notifications are delivered through Apple Push Notification service.
-Google Sign-In and Google Drive (Google): Owner sign-in and spreadsheet creation in your Google Drive.
+Google Sign-In and Google Drive (Google): Owner sign-in, and spreadsheets for older accounts that granted Drive access.
 Sign in with Apple (Apple): Owner sign-in.
 Apple App Store and Google Play (Apple / Google): Processing of in-app credit purchases.
+
+Stripe and MyanMyanPay: Processing of web top-up payments.
 Google Fonts (Google): The App downloads its display font from Google's font servers. As with any web request, Google receives your device's IP address when the font is downloaded.
-Telegram and LINE (Optional): If you enable Social Connect, shop notifications (such as sales summaries) are sent to the Telegram or LINE groups you choose. These messages are then subject to Telegram's or LINE's privacy policies.
+Telegram and LINE (Optional): If you enable Social Connect, sale receipt images and expense images, with their captions (such as shop name, time, item or expense details, payment method, and amount), are sent to the Telegram or LINE groups you choose. These messages are then subject to Telegram's or LINE's privacy policies.
 
 All third-party service providers are bound by confidentiality obligations and security standards compliant with applicable data protection regulations.
 
@@ -106,7 +118,7 @@ Data Subject Rights: Users in all supported regions have the following rights:
 Right to Access: Request details on the data we hold about you.
 Right to Rectification: Update or correct inaccurate information in your account.
 Right to Deletion: Request complete erasure of your personal and business data.
-Right to Withdraw Consent: Revoke Google Drive access at any time from your Google Account settings, stop using Sign in with Apple for Sight POS from your Apple ID settings, disable notifications in your device settings, or disconnect Social Connect groups in the App.
+Right to Withdraw Consent: Revoke Google Drive access (if you granted it) at any time from your Google Account settings, stop using Sign in with Apple for Sight POS from your Apple ID settings, disable notifications in your device settings, or disconnect Social Connect groups in the App.
 
 
 6. DATA DELETION & RETENTION
@@ -118,14 +130,14 @@ On both iOS and Android, owner accounts can do this by tapping the gear icon on 
 
 Manual Deletion Request: You may also request complete data deletion without using the App by emailing us at kanokwankimire0@gmail.com from the email address linked to your account, with the subject "Delete my Sight POS account".
 
-When your account is deleted, all personal records and linked cloud data stored on Supabase and Cloudflare R2 are permanently deleted within 30 days. When you delete your account in the App, the App also signs out and removes all saved accounts, login tokens, and cached data from your device. Spreadsheets already created in your own Google Drive belong to you and remain in your Google Drive unless you delete them. Apple and Google Play keep their own records of your purchases under their own privacy policies.
+When your account is deleted, all personal records and linked cloud data stored on Supabase, Amazon DynamoDB, and Cloudflare R2 are permanently deleted within 30 days. When you delete your account in the App, the App also signs out and removes all saved accounts, login tokens, and cached data from your device. Spreadsheets already created in your own Google Drive belong to you and remain in your Google Drive unless you delete them. Apple, Google Play, Stripe, and MyanMyanPay keep their own records of your purchases under their own privacy policies.
 
 
 7. DATA SECURITY
 
 We implement appropriate technical, administrative, and physical safeguards to protect your personal information, including:
 
-Encryption in transit (HTTPS/TLS) for all data sent between the App and our servers.
+Encryption in transit (HTTPS/TLS) for all data sent between the Service and our servers.
 Encryption at rest for OAuth tokens, authentication keys, and database records on Supabase and AWS.
 Secure on-device storage (iOS Keychain / Android Keystore) for login credentials.
 Encrypted on-device storage for data the App caches for faster loading.

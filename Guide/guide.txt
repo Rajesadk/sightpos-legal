@@ -243,6 +243,25 @@ How to do it:
 3. Enter quantity (and buy price / images if your form asks)
 4. Submit
 
+**Restocking something you already sell**
+10 more bottles of the same water arrived: pick it from the suggestions, type
+the quantity and leave the price empty. The price you set before is used, so
+your cost and profit stay right. Type a price only when you mean a new one.
+
+**Many sizes or colours in one delivery? Use Hierarchy**
+Example: one shoe model arrives in 3 sizes and 2 colours. With **Rows** you
+type the name again on every line. With **Hierarchy** you type it once:
+1. Open **Add Stock** and type the name
+2. Fill the next field (for example Size). Tap **Add more …** for another size
+3. Under each size, fill the colour and quantity. Tap **Add more …** for
+   another colour
+4. Submit once for the whole delivery
+
+The owner chooses Rows or Hierarchy when creating the shop, and it cannot be
+changed later. Choose **Rows** for single, unrelated items; choose
+**Hierarchy** when one product comes in many variations. (Mobile shops do not
+have this choice.)
+
 How to see it (shop phone):
 There is **no View Stock button** on the shop dashboard. Only:
 - **Long-press** the **Add Stock** tile → opens View Stock directly, or
@@ -269,6 +288,8 @@ How to do it:
 1. Open **Order** (only if the tile is on your dashboard)
 2. Category → product fields → quantities → submit
 3. Wait for warehouse to mark/transfer; then shop Track gets **Warehouse In**
+   (prices set in the warehouse arrive with the items, so you do not need to
+   type them again)
 
 How to see it (shop phone):
 There is **no Order History button** on the shop dashboard. Only:
@@ -304,6 +325,11 @@ What it does:
 What it does NOT do:
 - Does not use warehouse Order
 - Does not change Sold
+
+You do not have to price the item again at the other shop. Example: you send 5
+of an item to your second branch, which never sold it. It arrives with your
+price, so that branch can sell it and see correct profit straight away. If that
+branch already has its own price, its price is kept.
 
 How to do it:
 1. Open **Exchange** (only if the tile is on your dashboard)
@@ -391,8 +417,16 @@ Re-print is print-only and never needs approval.
 
 
 3.9 Pull to refresh (dashboard)
-Re-reads shop config flags (e.g. whether Order / Exchange tiles should show).
+Re-reads shop config flags (e.g. whether Order / Exchange / Stock Library tiles
+should show).
 Does not rebuild your whole Track. Short cooldown between pulls.
+
+
+3.9.1 Stock Library tile
+If the owner ticked **Allow Stock Library** when creating the shop, a **Stock
+Library** tile appears on the shop dashboard (pull down to refresh if not).
+You cannot do anything with it yet: tapping it says “coming soon”. Keep using
+Add Stock and Sale as usual.
 
 
 3.10 Do / Don’t
@@ -449,7 +483,9 @@ These apply to shops created with the **Mobile** shop type.
 **Installments and deliveries**
 - The **Due Installments** window on the Sale screen has three tabs: **Due**,
   **Over Due** and **Delivery**
-- Record an installment payment from the due lists
+- Record an installment payment from the due lists. To check today’s takings,
+  open today’s View Sale: the payment is listed there with its profit, even if
+  the phone was sold months ago
 - Collect the remaining amount of a delivery from the Delivery tab; it is then
   marked as paid
 
@@ -1001,7 +1037,8 @@ you, the owner, not the new shop’s email field.
   - **Connect to warehouse** — which warehouse(s) this shop can Order from
   - **Add to Management** — attach under a management account (if any exist)
   - **Partner Shop** — partnered shops (if partnerships exist)
-  - Settings: **Allow view profit**, **Allow edit**, **Allow delete**
+  - Settings: **Allow view profit**, **Allow edit**, **Allow delete**,
+    **Allow Stock Library**
 - If none of those lists exist yet, you may only see Name + Type + Submit
 
 
@@ -1009,6 +1046,8 @@ you, the owner, not the new shop’s email field.
 
 **Step 2 — Stock fields + pricing**
 - Define Track / product identity fields (Name, Size, Color, …) and types
+- Choose the **Add stock type**: **Rows** (default) or **Hierarchy** (see 3.3).
+  Another shop of the same type copies this choice
 - Choose **pricing style**, e.g.:
   - Buy Price – Custom Price
   - Buy Price – Sell Price
@@ -1030,6 +1069,7 @@ you, the owner, not the new shop’s email field.
     edit becomes an owner notification
   - **Allow delete** — same for delete
   - **Allow view profit** — whether that shop can see profit-related UI
+  - **Allow Stock Library** — adds the Stock Library tile to that shop (3.9.1)
 - Scroll to the bottom before Submit (app requires it)
 
 On success the server sets up the records (Track, Sale, Added Stock, Expense, …)
@@ -1063,6 +1103,10 @@ What you do:
 - Other owner scans / accepts and **maps account types** (types stay per-owner;
   they pick which of their types map to the partnered shop)
 - Manage / leave partnerships as the UI allows
+
+**Checking a partner’s shop:** once a partner shares a shop with you, pick it
+in the shop selector to see its history, stock and Analytics, the same way you
+check your own. No need to ask them for reports.
 
 Why it matters:
 - Shop **Exchange** tile needs another same-type shop (own org or partner) or
@@ -1168,6 +1212,10 @@ For each employee in the date range Analytics is showing:
 4. Sum (value × percent/100) = Commission
 5. Show Base Salary + Commission under **Salary costs** (tap for per-employee
    detail / matched sales)
+
+**Mobile shops:** a finance (installment) or trade-in sale counts once, at its
+full sale price or full profit, in the month it was sold. Later installment
+payments earn no commission.
 
 Changing commission type later (**Edit**) updates how future salary-cost
 calculations work for that person. Individual types keep needing the Employee
@@ -1316,6 +1364,9 @@ warehouse order history, …)
 
 **Stock check**
 - Results / reports from Stock Checker submissions
+- Where items have a buy price, the end of the report shows **Lost:** and
+  **Extra:** in money. Use it to see what missing stock cost you, and which
+  count to check again
 
 **Billing alerts**
 - No balance / devices paused, restored, amount due, shortfall, etc.
@@ -1478,6 +1529,12 @@ Sight POS bills by **device accounts × days × rate per day**.
 **Rough monthly cost for one active shop account on a device**
 - ~**300 credits / month** (31 × 9.677 ≈ 300; 30 × 9.99 ≈ 300)
 
+**Mobile shop accounts (from 1 January 2027)**
+- About **32.258 credits/day** in a 31-day month, **33.333** in other months
+- About **1,000 credits / month** (about 933 in a 28-day February)
+- Approving a device mid-month uses **32.258 / day**
+- The rates above this block apply to all other account types
+
 **If one phone has two accounts** (e.g. two shops assigned), that device counts
 **two** accounts → about double.
 
@@ -1638,6 +1695,7 @@ Rough planning only (actual days/rate as in 6.1):
 | 1 shop account on 1 phone | ~300 credits |
 | 2 shop accounts (2 phones or 2 on one) | ~600 credits |
 | 1 shop + 1 warehouse | ~600 credits |
+| 1 Mobile shop account (from January 2027) | ~1,000 credits |
 
 Also budget **Approve** costs when adding phones mid-month (prorated days ×
 9.677). Buying a **300** pack ≈ one account-month; **1000** ≈ a few accounts
@@ -1821,7 +1879,8 @@ Owner: Top Up (app or website) → wait for auto restore. (§6.3)
 
 **Q: How much does one shop phone cost?**
 A: About **300 credits per month** per active shop/warehouse account on a
-device (~9.677–9.99 credits/day). More accounts on a phone = more cost. (§6.1)
+device (~9.677–9.99 credits/day). Mobile shop accounts cost about **1,000 per
+month** from 1 January 2027. More accounts on a phone = more cost. (§6.1)
 
 **Q: When am I charged?**
 A: (1) When you **Approve** a device — prorated for days left this month.
